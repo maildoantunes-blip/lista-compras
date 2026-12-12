@@ -466,6 +466,73 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODAL 3: EDIT ITEM (Editar Artigo)                                    -->
+    <!-- ===================================================================== -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-900">Editar Artigo</h3>
+            <button type="button" onclick="window.closeModal('edit-modal')" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
+        </div>
+        <form id="edit-item-form" class="space-y-4">
+            <input type="hidden" id="edit-item-id">
+            <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Artigo</label>
+            <input type="text" id="edit-item-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Quantidade</label>
+                <input type="number" id="edit-item-qty" step="any" min="0.1" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Unidade</label>
+                <select id="edit-item-unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm bg-white">
+                <option value="un">un</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="L">L</option>
+                <option value="ml">ml</option>
+                <option value="emb.">emb.</option>
+                <option value="dúzia">dúzia</option>
+                </select>
+            </div>
+            </div>
+            <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Secção</label>
+            <select id="edit-item-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm bg-white">
+                <option value="Frutas & Legumes">Frutas & Legumes</option>
+                <option value="Laticínios & Frios">Laticínios & Frios</option>
+                <option value="Padaria">Padaria</option>
+                <option value="Carne & Peixe">Carne & Peixe</option>
+                <option value="Mercearia">Mercearia</option>
+                <option value="Higiene & Limpeza">Higiene & Limpeza</option>
+                <option value="Outros">Outros</option>
+            </select>
+            </div>
+            <div class="flex gap-2 pt-2">
+            <button type="button" onclick="window.closeModal('edit-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700">Guardar</button>
+            </div>
+        </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: CLEAR CONFIRM (Limpar Comprados)                             -->
+    <!-- ===================================================================== -->
+    <div id="clear-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Limpar artigos comprados?</h3>
+        <p class="text-sm text-slate-500 mb-5">Todos os artigos marcados no carrinho serão removidos desta lista.</p>
+        <div class="flex gap-2">
+            <button type="button" onclick="window.closeModal('clear-confirm-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
+            <button type="button" id="confirm-clear-btn" onclick="window.clearCompletedItems && window.clearCompletedItems()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700">Limpar</button>
+        </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- FIREBASE & APPLICATION LOGIC                                          -->
     <!-- ===================================================================== -->
     <script type="module">
@@ -782,13 +849,15 @@
 
         // Close modals on backdrop click
         ['share-modal', 'room-modal', 'edit-modal', 'clear-confirm-modal'].forEach(modalId => {
-            document.getElementById(modalId).addEventListener('click', (e) => {
-                if (e.target.id === modalId) {
-                    window.closeModal(modalId);
-                }
-            });
+            const el = document.getElementById(modalId);
+            if (el) {
+                el.addEventListener('click', (e) => {
+                    if (e.target.id === modalId) {
+                        window.closeModal(modalId);
+                    }
+                });
+            }
         });
-
         // ---------------------------------------------------------------------
         // 9. Google Authentication & Access Control
         // ---------------------------------------------------------------------
