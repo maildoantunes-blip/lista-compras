@@ -858,6 +858,34 @@
                 });
             }
         });
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
+            toast.className = `${bg} text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-lg text-center transition-opacity duration-300`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function renderQuickSuggestions() {
+            const container = document.getElementById('quick-suggestions');
+            if (!container) return;
+            const defaults = ['Leite', 'Pão', 'Ovos', 'Bananas', 'Água', 'Café', 'Arroz', 'Azeite'];
+            container.innerHTML = defaults.map(item =>
+                `<button type="button" onclick="document.getElementById('item-name').value='${item}'; document.getElementById('item-name').focus();" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-emerald-400 hover:text-emerald-700 transition">+ ${item}</button>`
+            ).join('');
+        }
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        };
+
         // ---------------------------------------------------------------------
         // 9. Google Authentication & Access Control
         // ---------------------------------------------------------------------
