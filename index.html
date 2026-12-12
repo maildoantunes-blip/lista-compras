@@ -722,7 +722,7 @@
 
         // ---------------------------------------------------------------------
         // 6. UI Rendering
-// ... existing code ... -->
+
         document.getElementById('edit-item-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const id = document.getElementById('edit-item-id').value;
@@ -767,8 +767,19 @@
             }
         });
 
-        document.getElementById('join-room-form').addEventListener('submit', (e) => {
-// ... existing code ... -->
+        document.getElementById('join-room-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const codeInput = document.getElementById('join-code-input');
+            const code = codeInput.value.trim().toUpperCase();
+            if (code.length < 4) {
+                showToast("Introduz um código válido.", "error");
+                return;
+            }
+            codeInput.value = '';
+            window.closeModal('room-modal');
+            await connectToRoom(code);
+            });
+
         // Close modals on backdrop click
         ['share-modal', 'room-modal', 'edit-modal', 'clear-confirm-modal'].forEach(modalId => {
             document.getElementById(modalId).addEventListener('click', (e) => {
