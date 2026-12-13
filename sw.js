@@ -1,7 +1,8 @@
-const CACHE_NAME = "lista-partilhada-v4";
+const CACHE_NAME = "lista-partilhada-v5";
 const ASSETS = [
   "./",
   "./index.html",
+  "./manifest.json",
   "./css/styles.css",
   "./js/main.js",
   "./js/config/firebase.js",
@@ -10,7 +11,13 @@ const ASSETS = [
   "./js/ui/dashboard.view.js",
   "./js/ui/list.view.js",
   "./js/ui/modals.view.js",
-  "./js/utils/helpers.js"
+  "./js/utils/helpers.js",
+  "./assets/logos/action.png",
+  "./assets/logos/aldi.svg",
+  "./assets/logos/continente.png",
+  "./assets/logos/lidl.svg",
+  "./assets/logos/mercadona.png",
+  "./assets/logos/pingo_doce.svg"
 ];
 
 self.addEventListener("install", (event) => {
