@@ -2,7 +2,7 @@
 
 /* Escala global maior em smartphones para leitura rápida no supermercado */
 html {
-  font-size: 18px; /* Padrão dos browsers é 16px (+12.5% em todo o texto e botões) */
+  font-size: 22px; /* Padrão dos browsers é 16px (+12.5% em todo o texto e botões) */
 }
 
 @media (min-width: 640px) {

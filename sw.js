@@ -1,4 +1,4 @@
-const CACHE_NAME = "lista-partilhada-v1";
+const CACHE_NAME = "lista-partilhada-v2";
 const ASSETS = [
   "./",
   "./index.html",
