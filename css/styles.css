@@ -1,8 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* Escala global maior em smartphones para leitura rápida no supermercado */
+html {
+  font-size: 18px; /* Padrão dos browsers é 16px (+12.5% em todo o texto e botões) */
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 16px; /* Mantém escala normal no computador */
+  }
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Garante que inputs no iOS/Android nunca façam zoom automático nem fiquem pequenos */
+input, select, button {
+  font-size: 1rem;
 }
 
 .no-scrollbar::-webkit-scrollbar {

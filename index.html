@@ -2,7 +2,13 @@
 <html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Compras" />
+  <link rel="manifest" href="./manifest.json" />
   <title>ListaPartilhada — As Nossas Compras</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./css/styles.css" />
@@ -139,8 +145,8 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <input type="number" id="item-qty" value="1" step="any" min="0.1" aria-label="Quantidade" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700" />
-          <select id="item-unit" aria-label="Unidade" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
+          <input type="number" id="item-qty" value="1" step="any" min="0.1" aria-label="Quantidade" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium text-slate-700" />
+          <select id="item-unit" aria-label="Unidade" class="px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium text-slate-700">
             <option value="un">un</option>
             <option value="kg">kg</option>
             <option value="g">g</option>
@@ -149,7 +155,7 @@
             <option value="emb.">emb.</option>
             <option value="dúzia">dúzia</option>
           </select>
-          <select id="item-category" aria-label="Secção" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
+          <select id="item-category" aria-label="Secção" class="px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium text-slate-700">
             <option value="Auto">Secção: Auto</option>
             <option value="Frutas & Legumes">Frutas & Legumes</option>
             <option value="Laticínios & Frios">Laticínios & Frios</option>

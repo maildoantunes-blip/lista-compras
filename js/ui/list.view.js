@@ -78,9 +78,9 @@ export function renderItems(allItems) {
   activeContainer.innerHTML = sortedCategories.map(cat => {
     const icon = CATEGORY_META[cat]?.icon || '📦';
     const rows = grouped[cat].map(item => `
-      <div class="flex items-center justify-between gap-3 p-3 bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-300 transition">
+      <div class="flex items-center justify-between gap-3 p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-300 transition">
         <button type="button" data-action="toggle" data-id="${item.id}" data-completed="true" class="flex items-center gap-3 flex-1 text-left min-w-0">
-          <span class="w-5 h-5 rounded-md border-2 border-slate-300 hover:border-emerald-500 flex items-center justify-center shrink-0 transition"></span>
+          <span class="w-6 h-6 rounded-md border-2 border-slate-300 hover:border-emerald-500 flex items-center justify-center shrink-0 transition"></span>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(item.name)}</div>
             <div class="text-xs text-slate-500">${item.qty} ${escapeHtml(item.unit || 'un')}</div>
@@ -118,9 +118,9 @@ export function renderItems(allItems) {
     completedCountEl.textContent = completedItems.length;
     completedList.classList.toggle('hidden', completedCollapsed);
     completedList.innerHTML = completedItems.map(item => `
-      <div class="flex items-center justify-between gap-3 p-2.5 bg-slate-100/80 rounded-xl border border-slate-200/60">
+      <div class="flex items-center justify-between gap-3 p-3 bg-slate-100/80 rounded-xl border border-slate-200/60">
         <button type="button" data-action="toggle" data-id="${item.id}" data-completed="false" class="flex items-center gap-3 flex-1 text-left min-w-0">
-          <span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-medium text-slate-400 line-through truncate">${escapeHtml(item.name)}</div>
             <div class="text-[11px] text-slate-400">${item.qty} ${escapeHtml(item.unit || 'un')}</div>
