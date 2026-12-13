@@ -6,28 +6,15 @@
   <title>ListaPartilhada — Lista de Compras em Tempo Real</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+  <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900 min-h-screen flex flex-col">
 
-  <!-- Toast Notification Container -->
+  <!-- NOTIFICAÇÕES TOAST -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- AUTH GATE OVERLAY: LOGIN COM GOOGLE & CONTROLO DE ACESSO              -->
+  <!-- ECRÃ 1: LOGIN COM GOOGLE & CONTROLO DE ACESSO                         -->
   <!-- ===================================================================== -->
   <div id="auth-gate" class="fixed inset-0 z-40 bg-slate-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-sm rounded-3xl p-8 shadow-xl border border-slate-100 text-center">
@@ -39,7 +26,6 @@
       <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">ListaPartilhada</h1>
       <p class="text-sm text-slate-500 mb-6">Acesso privado em tempo real entre telemóveis.</p>
 
-      <!-- Estado de Carregamento -->
       <div id="auth-loading" class="py-4 text-sm text-slate-500 flex items-center justify-center gap-2">
         <svg class="animate-spin h-5 w-5 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -48,9 +34,8 @@
         <span>A verificar sessão...</span>
       </div>
 
-      <!-- Botão de Login -->
       <div id="auth-login-box" class="hidden">
-        <button type="button" onclick="window.loginWithGoogle()" class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold rounded-2xl shadow-md transition flex items-center justify-center gap-3 text-sm">
+        <button type="button" id="btn-google-login" class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold rounded-2xl shadow-md transition flex items-center justify-center gap-3 text-sm">
           <svg class="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
@@ -64,11 +49,10 @@
         </p>
       </div>
 
-      <!-- Acesso Negado -->
       <div id="auth-denied-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-left">
         <p class="text-sm font-bold text-rose-800 mb-1">Acesso não autorizado</p>
         <p class="text-xs text-rose-700 mb-3">A conta <span id="denied-email" class="font-semibold underline"></span> não tem permissão para aceder a esta lista.</p>
-        <button type="button" onclick="window.logoutUser()" class="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition">
+        <button type="button" id="btn-denied-logout" class="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition">
           Terminar sessão e tentar outra conta
         </button>
       </div>
@@ -76,12 +60,12 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ECRÃ 2: LISTA DE COMPRAS PRINCIPAL                                    -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" onclick="window.openRoomModal()" class="flex items-center gap-2 text-left min-w-0 group">
+        <button type="button" id="btn-open-room" class="flex items-center gap-2 text-left min-w-0 group">
           <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -106,13 +90,13 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="window.openShareModal()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs flex items-center gap-1.5 transition">
+        <button type="button" id="btn-open-share" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs flex items-center gap-1.5 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
           <span>Partilhar</span>
         </button>
-        <button type="button" onclick="window.logoutUser()" title="Terminar sessão" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+        <button type="button" id="btn-logout" title="Terminar sessão" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
@@ -121,26 +105,11 @@
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT AREA                                                     -->
-  <!-- ===================================================================== -->
   <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-32">
-
-    <!-- Add Item Card -->
     <form id="add-item-form" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 mb-4">
       <div class="flex gap-2 mb-2.5">
-        <input
-          type="text"
-          id="item-name"
-          placeholder="Adicionar artigo (ex: Leite, Maçãs, Pão...)"
-          autocomplete="off"
-          required
-          class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium placeholder:text-slate-400"
-        />
-        <button
-          type="submit"
-          class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-sm shadow-sm transition shrink-0 flex items-center gap-1"
-        >
+        <input type="text" id="item-name" placeholder="Adicionar artigo (ex: Leite, Maçãs, Pão...)" autocomplete="off" required class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium placeholder:text-slate-400" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-sm shadow-sm transition shrink-0 flex items-center gap-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -149,20 +118,8 @@
       </div>
 
       <div class="grid grid-cols-3 gap-2">
-        <input
-          type="number"
-          id="item-qty"
-          value="1"
-          step="any"
-          min="0.1"
-          aria-label="Quantidade"
-          class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700"
-        />
-        <select
-          id="item-unit"
-          aria-label="Unidade"
-          class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700"
-        >
+        <input type="number" id="item-qty" value="1" step="any" min="0.1" aria-label="Quantidade" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700" />
+        <select id="item-unit" aria-label="Unidade" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
           <option value="un">un</option>
           <option value="kg">kg</option>
           <option value="g">g</option>
@@ -171,11 +128,7 @@
           <option value="emb.">emb.</option>
           <option value="dúzia">dúzia</option>
         </select>
-        <select
-          id="item-category"
-          aria-label="Secção"
-          class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700"
-        >
+        <select id="item-category" aria-label="Secção" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
           <option value="Auto">Secção: Auto</option>
           <option value="Frutas & Legumes">Frutas & Legumes</option>
           <option value="Laticínios & Frios">Laticínios & Frios</option>
@@ -188,13 +141,9 @@
       </div>
     </form>
 
-    <!-- Quick Suggestions -->
     <div id="quick-suggestions" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-2"></div>
-
-    <!-- Active Items Container -->
     <div id="active-items-container" class="space-y-4"></div>
 
-    <!-- Empty State -->
     <div id="empty-state" class="hidden text-center py-12 px-4">
       <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto mb-3 flex items-center justify-center">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -205,25 +154,20 @@
       <p class="text-xs text-slate-500 max-w-xs mx-auto">Adiciona artigos acima ou partilha o código desta lista com outro telemóvel para começarem em conjunto.</p>
     </div>
 
-    <!-- Completed Items Section -->
     <div id="completed-section" class="hidden mt-6 pt-4 border-t border-slate-200">
       <div class="flex items-center justify-between mb-3">
-        <button type="button" onclick="window.toggleCompletedSection()" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-700">
+        <button type="button" id="btn-toggle-completed" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-700">
           <span id="completed-chevron">▼</span>
           <span>No Carrinho (<span id="completed-count">0</span>)</span>
         </button>
-        <button type="button" onclick="window.openModal('clear-confirm-modal')" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
+        <button type="button" id="btn-open-clear" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
           Limpar comprados
         </button>
       </div>
       <div id="completed-items-list" class="space-y-2"></div>
     </div>
-
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- BOTTOM FLOATING SUMMARY / PROGRESS BAR                                -->
-  <!-- ===================================================================== -->
   <div id="bottom-summary-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-11/12 max-w-md bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-lg border border-slate-800 flex items-center justify-between">
     <div class="text-xs">
       <span class="text-slate-400">Progresso:</span>
@@ -235,44 +179,36 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: SHARE LIST (Partilhar Lista + QR Code + Código da Sala)      -->
+  <!-- MODAL 1: PARTILHAR LISTA & CÓDIGO QR                                  -->
   <!-- ===================================================================== -->
   <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-slate-900">Partilhar Lista</h3>
-        <button type="button" onclick="window.closeModal('share-modal')" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
+        <button type="button" data-close-modal="share-modal" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
       </div>
-
       <p class="text-xs text-slate-500 mb-4">Lê o Código QR com a câmara do outro telemóvel ou envia o link direto.</p>
-
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center mb-4">
         <div id="qrcode-container" class="bg-white p-3 rounded-xl shadow-sm mb-3"></div>
         <div class="text-xs text-slate-500">Código da Sala</div>
         <div id="share-room-code" class="text-2xl font-mono font-extrabold tracking-widest text-slate-900 mt-0.5">------</div>
       </div>
-
       <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="window.copyShareLink()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
-          Copiar Link
-        </button>
-        <button type="button" onclick="window.nativeShare()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition">
-          Enviar Convite
-        </button>
+        <button type="button" id="btn-copy-link" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">Copiar Link</button>
+        <button type="button" id="btn-native-share" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition">Enviar Convite</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: SWITCH / CREATE / JOIN LIST (Gerir Salas)                    -->
+  <!-- MODAL 2: GERIR SALAS (RENOMEAR, ENTRAR OU CRIAR NOVA)                 -->
   <!-- ===================================================================== -->
   <div id="room-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-bold text-slate-900">Gerir Lista</h3>
-        <button type="button" onclick="window.closeModal('room-modal')" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
+        <button type="button" data-close-modal="room-modal" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
       </div>
-
       <form id="rename-list-form" class="space-y-2">
         <label class="block text-xs font-semibold text-slate-500 uppercase">Nome desta lista</label>
         <div class="flex gap-2">
@@ -280,7 +216,6 @@
           <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Guardar</button>
         </div>
       </form>
-
       <div class="border-t border-slate-100 pt-4">
         <form id="join-room-form" class="space-y-2">
           <label class="block text-xs font-semibold text-slate-500 uppercase">Entrar noutra lista (código)</label>
@@ -290,23 +225,20 @@
           </div>
         </form>
       </div>
-
       <div class="border-t border-slate-100 pt-4">
-        <button type="button" onclick="window.createNewRoom()" class="w-full py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
-          + Criar uma nova lista em branco
-        </button>
+        <button type="button" id="btn-create-room" class="w-full py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">+ Criar uma nova lista em branco</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: EDIT ITEM (Editar Artigo)                                    -->
+  <!-- MODAL 3: EDITAR ARTIGO                                                -->
   <!-- ===================================================================== -->
   <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-slate-900">Editar Artigo</h3>
-        <button type="button" onclick="window.closeModal('edit-modal')" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
+        <button type="button" data-close-modal="edit-modal" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
       </div>
       <form id="edit-item-form" class="space-y-4">
         <input type="hidden" id="edit-item-id">
@@ -345,7 +277,7 @@
           </select>
         </div>
         <div class="flex gap-2 pt-2">
-          <button type="button" onclick="window.closeModal('edit-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
+          <button type="button" data-close-modal="edit-modal" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700">Guardar</button>
         </div>
       </form>
@@ -353,645 +285,20 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 4: CLEAR CONFIRM (Limpar Comprados)                             -->
+  <!-- MODAL 4: CONFIRMAÇÃO DE LIMPEZA                                       -->
   <!-- ===================================================================== -->
   <div id="clear-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
       <h3 class="text-lg font-bold text-slate-900 mb-2">Limpar artigos comprados?</h3>
       <p class="text-sm text-slate-500 mb-5">Todos os artigos marcados no carrinho serão removidos desta lista.</p>
       <div class="flex gap-2">
-        <button type="button" onclick="window.closeModal('clear-confirm-modal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
-        <button type="button" onclick="window.clearCompletedItems()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700">Limpar</button>
+        <button type="button" data-close-modal="clear-confirm-modal" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
+        <button type="button" id="btn-confirm-clear" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700">Limpar</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- FIREBASE SDK & APPLICATION LOGIC                                      -->
-  <!-- ===================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getDatabase,
-      ref,
-      push,
-      set,
-      update,
-      remove,
-      onValue,
-      off,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-    // =====================================================================
-    // 1. CONFIGURAÇÃO DO FIREBASE & E-MAILS AUTORIZADOS
-    // =====================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDmhuTh47pEutCErZbz7Wa6T0iT_PkJWzI",
-      authDomain: "lista-de-compras-f6d49.firebaseapp.com",
-      databaseURL: "https://lista-de-compras-f6d49-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "lista-de-compras-f6d49",
-      storageBucket: "lista-de-compras-f6d49.firebasestorage.app",
-      messagingSenderId: "285815034811",
-      appId: "1:285815034811:web:461e9c5c23e20a995c2a9e",
-      measurementId: "G-27VXD1VEZN"
-    };
-
-    const AUTHORIZED_EMAILS = [
-      "maildoantunes@gmail.com",
-      "sofia.tunes@gmail.com"
-    ];
-
-    // =====================================================================
-    // 2. ESTADO GLOBAL DA APLICAÇÃO
-    // =====================================================================
-    let app = null;
-    let auth = null;
-    let db = null;
-    let currentUser = null;
-    let currentRoomCode = null;
-    let allItems = [];
-    let completedCollapsed = false;
-    let itemsListenerRef = null;
-    let metaListenerRef = null;
-    let qrInstance = null;
-
-    const CATEGORY_META = {
-      "Frutas & Legumes": { icon: "🥬", order: 1 },
-      "Laticínios & Frios": { icon: "🧀", order: 2 },
-      "Padaria": { icon: "🥖", order: 3 },
-      "Carne & Peixe": { icon: "🥩", order: 4 },
-      "Mercearia": { icon: "🍝", order: 5 },
-      "Higiene & Limpeza": { icon: "🧼", order: 6 },
-      "Outros": { icon: "📦", order: 7 }
-    };
-
-    // =====================================================================
-    // 3. FUNÇÕES AUXILIARES DE INTERFACE & CATEGORIZAÇÃO
-    // =====================================================================
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const toast = document.createElement('div');
-      const bg = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
-      toast.className = `${bg} text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-lg text-center transition-opacity duration-300`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add('opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    function setSyncStatus(status) {
-      const badge = document.getElementById('sync-badge');
-      if (!badge) return;
-      if (status === 'LIVE') {
-        badge.className = 'inline-flex items-center gap-1 text-emerald-600 font-medium';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>Em direto</span>';
-      } else if (status === 'CONNECTING') {
-        badge.className = 'inline-flex items-center gap-1 text-amber-600 font-medium';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span><span>A ligar...</span>';
-      } else {
-        badge.className = 'inline-flex items-center gap-1 text-rose-600 font-medium';
-        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>Offline / Erro</span>';
-      }
-    }
-
-    function detectCategory(name) {
-      const n = name.toLowerCase();
-      if (/(maçã|banana|laranja|limão|tomate|alface|cebola|alho|batata|cenoura|fruta|legume|pera|uva|morango|courgette|brócolos|espinafre)/.test(n)) return "Frutas & Legumes";
-      if (/(leite|queijo|iogurte|manteiga|natas|ovo|fiambre|presunto|requeijão)/.test(n)) return "Laticínios & Frios";
-      if (/(pão|broa|croissant|bolo|tosta|bolacha|carcaça|papo-seco)/.test(n)) return "Padaria";
-      if (/(frango|carne|peixe|salmão|bacalhau|atum|bife|peru|porco|salsicha|hambúrguer|camarão)/.test(n)) return "Carne & Peixe";
-      if (/(arroz|massa|esparguete|azeite|óleo|farinha|açúcar|sal|café|chá|cereal|feijão|grão|molho|água|sumo|vinho|cerveja)/.test(n)) return "Mercearia";
-      if (/(papel|detergente|champô|sabonete|pasta|dentes|lixívia|amaciador|esponja|saco|lixo|desodorizante)/.test(n)) return "Higiene & Limpeza";
-      return "Outros";
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function generateRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return code;
-    }
-
-    function renderQuickSuggestions() {
-      const container = document.getElementById('quick-suggestions');
-      if (!container) return;
-      const defaults = ['Leite', 'Pão', 'Ovos', 'Bananas', 'Água', 'Café', 'Arroz', 'Azeite'];
-      container.innerHTML = defaults.map(item =>
-        `<button type="button" onclick="document.getElementById('item-name').value='${item}'; document.getElementById('item-name').focus();" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:border-emerald-400 hover:text-emerald-700 transition shrink-0">+ ${item}</button>`
-      ).join('');
-    }
-
-    // =====================================================================
-    // 4. REFERÊNCIAS E OPERAÇÕES FIREBASE REALTIME DATABASE
-    // =====================================================================
-    function getRoomMetaRef(roomCode) {
-      return ref(db, `rooms/${roomCode}/meta`);
-    }
-
-    function getRoomItemsRef(roomCode) {
-      return ref(db, `rooms/${roomCode}/items`);
-    }
-
-    function getItemRef(roomCode, itemId) {
-      return ref(db, `rooms/${roomCode}/items/${itemId}`);
-    }
-
-    async function connectToRoom(roomCode) {
-      const cleanCode = roomCode.trim().toUpperCase();
-      if (!cleanCode) return;
-
-      if (itemsListenerRef) off(itemsListenerRef);
-      if (metaListenerRef) off(metaListenerRef);
-
-      currentRoomCode = cleanCode;
-      localStorage.setItem('lista_partilhada_last_room', cleanCode);
-
-      const url = new URL(window.location.href);
-      url.searchParams.set('sala', cleanCode);
-      window.history.replaceState({}, '', url);
-
-      document.getElementById('header-room-code').textContent = cleanCode;
-      document.getElementById('share-room-code').textContent = cleanCode;
-      setSyncStatus('CONNECTING');
-
-      metaListenerRef = getRoomMetaRef(cleanCode);
-      onValue(metaListenerRef, (snapshot) => {
-        const data = snapshot.val();
-        const title = (data && data.name) ? data.name : 'Lista de Compras';
-        document.getElementById('list-title').textContent = title;
-        document.getElementById('rename-list-input').value = title;
-      }, (error) => {
-        console.error("Erro ao ler metadados:", error);
-        setSyncStatus('ERROR');
-        showToast("Sem permissão na base de dados. Verifica as Regras no Firebase.", "error");
-      });
-
-      itemsListenerRef = getRoomItemsRef(cleanCode);
-      onValue(itemsListenerRef, (snapshot) => {
-        setSyncStatus('LIVE');
-        const raw = snapshot.val() || {};
-        allItems = Object.entries(raw).map(([id, val]) => ({
-          id,
-          ...val
-        })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        renderItems();
-      }, (error) => {
-        console.error("Erro ao sincronizar artigos:", error);
-        setSyncStatus('ERROR');
-      });
-    }
-
-    function renderItems() {
-      const activeContainer = document.getElementById('active-items-container');
-      const emptyState = document.getElementById('empty-state');
-      const completedSection = document.getElementById('completed-section');
-      const completedList = document.getElementById('completed-items-list');
-      const completedCountEl = document.getElementById('completed-count');
-      const summaryBar = document.getElementById('bottom-summary-bar');
-
-      const activeItems = allItems.filter(i => !i.completed);
-      const completedItems = allItems.filter(i => i.completed);
-
-      // Update summary bar
-      if (allItems.length > 0) {
-        summaryBar.classList.remove('hidden');
-        const pct = Math.round((completedItems.length / allItems.length) * 100);
-        document.getElementById('progress-text').textContent = `${completedItems.length} / ${allItems.length} artigos`;
-        document.getElementById('progress-bar-fill').style.width = `${pct}%`;
-      } else {
-        summaryBar.classList.add('hidden');
-      }
-
-      // Empty state
-      if (allItems.length === 0) {
-        activeContainer.innerHTML = '';
-        completedSection.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        return;
-      }
-      emptyState.classList.add('hidden');
-
-      // Group active items by category
-      const grouped = {};
-      activeItems.forEach(item => {
-        const cat = item.category || 'Outros';
-        if (!grouped[cat]) grouped[cat] = [];
-        grouped[cat].push(item);
-      });
-
-      const sortedCategories = Object.keys(grouped).sort((a, b) => {
-        const oa = CATEGORY_META[a]?.order || 99;
-        const ob = CATEGORY_META[b]?.order || 99;
-        return oa - ob;
-      });
-
-      activeContainer.innerHTML = sortedCategories.map(cat => {
-        const icon = CATEGORY_META[cat]?.icon || '📦';
-        const rows = grouped[cat].map(item => `
-          <div class="flex items-center justify-between gap-3 p-3 bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-300 transition">
-            <button type="button" onclick="window.toggleItem('${item.id}', true)" class="flex items-center gap-3 flex-1 text-left min-w-0">
-              <span class="w-5 h-5 rounded-md border-2 border-slate-300 hover:border-emerald-500 flex items-center justify-center shrink-0 transition"></span>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-semibold text-slate-800 truncate">${escapeHtml(item.name)}</div>
-                <div class="text-xs text-slate-500">${item.qty} ${escapeHtml(item.unit || 'un')}</div>
-              </div>
-            </button>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="window.openEditModal('${item.id}')" title="Editar" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
-              </button>
-              <button type="button" onclick="window.deleteItem('${item.id}')" title="Remover" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        `).join('');
-
-        return `
-          <div>
-            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 px-1">
-              <span>${icon}</span>
-              <span>${escapeHtml(cat)}</span>
-              <span class="text-slate-400 font-normal">(${grouped[cat].length})</span>
-            </div>
-            <div class="space-y-2">${rows}</div>
-          </div>
-        `;
-      }).join('');
-
-      // Completed items
-      if (completedItems.length > 0) {
-        completedSection.classList.remove('hidden');
-        completedCountEl.textContent = completedItems.length;
-        completedList.classList.toggle('hidden', completedCollapsed);
-        completedList.innerHTML = completedItems.map(item => `
-          <div class="flex items-center justify-between gap-3 p-2.5 bg-slate-100/80 rounded-xl border border-slate-200/60">
-            <button type="button" onclick="window.toggleItem('${item.id}', false)" class="flex items-center gap-3 flex-1 text-left min-w-0">
-              <span class="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-medium text-slate-400 line-through truncate">${escapeHtml(item.name)}</div>
-                <div class="text-[11px] text-slate-400">${item.qty} ${escapeHtml(item.unit || 'un')}</div>
-              </div>
-            </button>
-            <button type="button" onclick="window.deleteItem('${item.id}')" title="Remover" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        `).join('');
-      } else {
-        completedSection.classList.add('hidden');
-      }
-    }
-
-    // =====================================================================
-    // 5. AÇÕES GLOBAIS (WINDOW)
-    // =====================================================================
-    window.toggleItem = async function(itemId, completedState) {
-      if (!currentRoomCode) return;
-      try {
-        await update(getItemRef(currentRoomCode, itemId), {
-          completed: completedState,
-          updatedAt: serverTimestamp()
-        });
-      } catch (error) {
-        console.error("Erro ao marcar artigo:", error);
-        showToast("Erro ao atualizar artigo.", "error");
-      }
-    };
-
-    window.deleteItem = async function(itemId) {
-      if (!currentRoomCode) return;
-      try {
-        await remove(getItemRef(currentRoomCode, itemId));
-      } catch (error) {
-        console.error("Erro ao remover artigo:", error);
-        showToast("Erro ao remover artigo.", "error");
-      }
-    };
-
-    window.clearCompletedItems = async function() {
-      if (!currentRoomCode) return;
-      const completed = allItems.filter(i => i.completed);
-      try {
-        await Promise.all(completed.map(item => remove(getItemRef(currentRoomCode, item.id))));
-        window.closeModal('clear-confirm-modal');
-        showToast("Artigos comprados removidos!");
-      } catch (error) {
-        console.error("Erro ao limpar comprados:", error);
-        showToast("Erro ao limpar artigos.", "error");
-      }
-    };
-
-    window.toggleCompletedSection = function() {
-      completedCollapsed = !completedCollapsed;
-      document.getElementById('completed-chevron').textContent = completedCollapsed ? '▶' : '▼';
-      document.getElementById('completed-items-list').classList.toggle('hidden', completedCollapsed);
-    };
-
-    window.openModal = function(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
-    };
-
-    window.closeModal = function(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    };
-
-    window.openShareModal = function() {
-      window.openModal('share-modal');
-      const qrContainer = document.getElementById('qrcode-container');
-      qrContainer.innerHTML = '';
-      const shareUrl = window.location.href;
-      if (window.QRCode) {
-        qrInstance = new QRCode(qrContainer, {
-          text: shareUrl,
-          width: 160,
-          height: 160,
-          colorDark: "#0f172a",
-          colorLight: "#ffffff"
-        });
-      }
-    };
-
-    window.openRoomModal = function() {
-      window.openModal('room-modal');
-    };
-
-    window.openEditModal = function(itemId) {
-      const item = allItems.find(i => i.id === itemId);
-      if (!item) return;
-
-      document.getElementById('edit-item-id').value = item.id;
-      document.getElementById('edit-item-name').value = item.name;
-      document.getElementById('edit-item-qty').value = item.qty;
-      document.getElementById('edit-item-unit').value = item.unit || 'un';
-      document.getElementById('edit-item-category').value = item.category || 'Outros';
-
-      window.openModal('edit-modal');
-    };
-
-    window.copyShareLink = async function() {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("Link copiado para a área de transferência!");
-      } catch {
-        showToast("Não foi possível copiar o link.", "error");
-      }
-    };
-
-    window.nativeShare = async function() {
-      const shareData = {
-        title: 'ListaPartilhada',
-        text: `Junta-te à minha lista de compras (Código: ${currentRoomCode}):`,
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-        } catch (err) {
-          if (err.name !== 'AbortError') window.copyShareLink();
-        }
-      } else {
-        window.copyShareLink();
-      }
-    };
-
-    window.createNewRoom = async function() {
-      const newCode = generateRoomCode();
-      window.closeModal('room-modal');
-      await connectToRoom(newCode);
-      await set(getRoomMetaRef(newCode), {
-        name: "Lista de Compras",
-        createdAt: serverTimestamp()
-      });
-      showToast(`Nova lista criada (${newCode})`);
-    };
-
-    // =====================================================================
-    // 6. FORMULÁRIOS E EVENT LISTENERS
-    // =====================================================================
-    document.getElementById('add-item-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('item-name');
-      const qtyInput = document.getElementById('item-qty');
-      const unitInput = document.getElementById('item-unit');
-      const catInput = document.getElementById('item-category');
-
-      const name = nameInput.value.trim();
-      if (!name || !currentRoomCode) return;
-
-      const qty = parseFloat(qtyInput.value) || 1;
-      const unit = unitInput.value;
-      const category = catInput.value === 'Auto' ? detectCategory(name) : catInput.value;
-
-      nameInput.value = '';
-      qtyInput.value = '1';
-
-      try {
-        const newRef = push(getRoomItemsRef(currentRoomCode));
-        await set(newRef, {
-          name,
-          qty,
-          unit,
-          category,
-          completed: false,
-          addedBy: currentUser?.email || '',
-          createdAt: Date.now()
-        });
-      } catch (error) {
-        console.error("Erro ao adicionar:", error);
-        showToast("Erro ao guardar artigo. Verifica as regras do Firebase.", "error");
-      }
-    });
-
-    document.getElementById('edit-item-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = document.getElementById('edit-item-id').value;
-      const name = document.getElementById('edit-item-name').value.trim();
-      const qty = parseFloat(document.getElementById('edit-item-qty').value) || 1;
-      const unit = document.getElementById('edit-item-unit').value;
-      const category = document.getElementById('edit-item-category').value;
-
-      if (!id || !name || !currentRoomCode) return;
-
-      try {
-        await update(getItemRef(currentRoomCode, id), {
-          name,
-          qty,
-          unit,
-          category,
-          updatedAt: serverTimestamp()
-        });
-        window.closeModal('edit-modal');
-        showToast("Artigo atualizado!");
-      } catch (error) {
-        console.error("Erro ao editar:", error);
-        showToast("Não foi possível guardar as alterações.", "error");
-      }
-    });
-
-    document.getElementById('rename-list-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const newName = document.getElementById('rename-list-input').value.trim();
-      if (!newName || !currentRoomCode) return;
-
-      try {
-        await update(getRoomMetaRef(currentRoomCode), {
-          name: newName,
-          updatedAt: serverTimestamp()
-        });
-        window.closeModal('room-modal');
-        showToast("Nome da lista atualizado!");
-      } catch (error) {
-        console.error("Erro ao renomear:", error);
-        showToast("Erro ao atualizar o nome da lista.", "error");
-      }
-    });
-
-    document.getElementById('join-room-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const codeInput = document.getElementById('join-code-input');
-      const code = codeInput.value.trim().toUpperCase();
-      if (code.length < 4) {
-        showToast("Introduz um código válido.", "error");
-        return;
-      }
-      codeInput.value = '';
-      window.closeModal('room-modal');
-      await connectToRoom(code);
-    });
-
-    ['share-modal', 'room-modal', 'edit-modal', 'clear-confirm-modal'].forEach(modalId => {
-      const el = document.getElementById(modalId);
-      if (el) {
-        el.addEventListener('click', (e) => {
-          if (e.target.id === modalId) {
-            window.closeModal(modalId);
-          }
-        });
-      }
-    });
-
-    // =====================================================================
-    // 7. AUTENTICAÇÃO GOOGLE & INICIALIZAÇÃO
-    // =====================================================================
-    window.loginWithGoogle = async function() {
-      if (!auth) {
-        showToast("Configura primeiro o FIREBASE_CONFIG no código.", "error");
-        return;
-      }
-      const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (error) {
-        if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
-          await signInWithRedirect(auth, provider);
-        } else if (error.code !== 'auth/popup-closed-by-user') {
-          console.error("Erro no login Google:", error);
-          showToast("Erro ao iniciar sessão com Google.", "error");
-        }
-      }
-    };
-
-    window.logoutUser = async function() {
-      if (!auth) return;
-      try {
-        if (itemsListenerRef) off(itemsListenerRef);
-        if (metaListenerRef) off(metaListenerRef);
-        await signOut(auth);
-        showToast("Sessão terminada.");
-      } catch (error) {
-        console.error("Erro ao sair:", error);
-      }
-    };
-
-    function isEmailAuthorized(email) {
-      if (!email) return false;
-      if (!Array.isArray(AUTHORIZED_EMAILS) || AUTHORIZED_EMAILS.length === 0) return true;
-      const normalized = email.trim().toLowerCase();
-      return AUTHORIZED_EMAILS.some(allowed => allowed.trim().toLowerCase() === normalized);
-    }
-
-    async function initApp() {
-      renderQuickSuggestions();
-
-      try {
-        app = initializeApp(FIREBASE_CONFIG);
-        auth = getAuth(app);
-        db = getDatabase(app);
-
-        onAuthStateChanged(auth, async (user) => {
-          const authGate = document.getElementById('auth-gate');
-          const authLoading = document.getElementById('auth-loading');
-          const authLoginBox = document.getElementById('auth-login-box');
-          const authDeniedBox = document.getElementById('auth-denied-box');
-
-          authLoading.classList.add('hidden');
-
-          if (!user) {
-            currentUser = null;
-            authGate.classList.remove('hidden');
-            authLoginBox.classList.remove('hidden');
-            authDeniedBox.classList.add('hidden');
-            return;
-          }
-
-          if (!isEmailAuthorized(user.email)) {
-            currentUser = null;
-            authGate.classList.remove('hidden');
-            authLoginBox.classList.add('hidden');
-            authDeniedBox.classList.remove('hidden');
-            document.getElementById('denied-email').textContent = user.email;
-            return;
-          }
-
-          currentUser = user;
-          authGate.classList.add('hidden');
-
-          const urlParams = new URLSearchParams(window.location.search);
-          const roomFromUrl = urlParams.get('sala');
-          const savedRoom = localStorage.getItem('lista_partilhada_last_room');
-          const targetRoom = (roomFromUrl || savedRoom || generateRoomCode()).toUpperCase();
-
-          await connectToRoom(targetRoom);
-        });
-      } catch (error) {
-        console.error("Erro ao inicializar Firebase:", error);
-        setSyncStatus("ERROR");
-        showToast("Falha ao inicializar o Firebase. Verifica as credenciais.", "error");
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', initApp);
-  </script>
+  <!-- PONTO DE ENTRADA DA APLICAÇÃO -->
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
