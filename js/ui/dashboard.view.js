@@ -1,0 +1,70 @@
+import { escapeHtml } from "../utils/helpers.js";
+
+const COLOR_STYLES = {
+  blue: { badge: "bg-blue-600 text-white", border: "border-blue-200 hover:border-blue-400", pill: "bg-blue-50 text-blue-700" },
+  sky: { badge: "bg-sky-600 text-white", border: "border-sky-200 hover:border-sky-400", pill: "bg-sky-50 text-sky-700" },
+  rose: { badge: "bg-rose-600 text-white", border: "border-rose-200 hover:border-rose-400", pill: "bg-rose-50 text-rose-700" },
+  emerald: { badge: "bg-emerald-600 text-white", border: "border-emerald-200 hover:border-emerald-400", pill: "bg-emerald-50 text-emerald-700" },
+  green: { badge: "bg-green-700 text-white", border: "border-green-200 hover:border-green-400", pill: "bg-green-50 text-green-700" },
+  indigo: { badge: "bg-indigo-600 text-white", border: "border-indigo-200 hover:border-indigo-400", pill: "bg-indigo-50 text-indigo-700" },
+  amber: { badge: "bg-amber-600 text-white", border: "border-amber-200 hover:border-amber-400", pill: "bg-amber-50 text-amber-700" },
+  slate: { badge: "bg-slate-700 text-white", border: "border-slate-200 hover:border-slate-400", pill: "bg-slate-100 text-slate-700" }
+};
+
+export function renderDashboard(lists) {
+  const grid = document.getElementById("dashboard-lists-grid");
+  const totalSummary = document.getElementById("dashboard-total-pending");
+  if (!grid) return;
+
+  const totalPending = lists.reduce((acc, l) => acc + l.pendingCount, 0);
+  if (totalSummary) {
+    totalSummary.textContent = totalPending === 0
+      ? "Tudo comprado! Nenhum artigo pendente."
+      : `${totalPending} ${totalPending === 1 ? "artigo por comprar" : "artigos por comprar"} no total`;
+  }
+
+  grid.innerHTML = lists.map(list => {
+    const style = COLOR_STYLES[list.color] || COLOR_STYLES.slate;
+    const initial = list.name.charAt(0).toUpperCase();
+    const statusText = list.pendingCount > 0
+      ? `${list.pendingCount} por comprar`
+      : (list.totalCount > 0 ? "Tudo no carrinho ✓" : "Lista vazia");
+
+    return `
+      <button type="button" data-open-list="${list.id}" class="text-left bg-white p-4 rounded-2xl border ${style.border} shadow-xs hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between min-h-[116px]">
+        <div class="flex items-start justify-between gap-2 w-full">
+          <div class="w-10 h-10 rounded-xl ${style.badge} font-extrabold text-base flex items-center justify-center shadow-xs shrink-0">
+            ${escapeHtml(initial)}
+          </div>
+          ${list.pendingCount > 0
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${style.pill}">${list.pendingCount}</span>`
+            : `<span class="px-2 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-400">0</span>`
+          }
+        </div>
+        <div class="mt-3">
+          <div class="font-bold text-slate-900 text-base truncate">${escapeHtml(list.name)}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${statusText}</div>
+        </div>
+      </button>
+    `;
+  }).join("");
+}
+
+export function renderQuickSwitcherBar(lists, activeListId) {
+  const bar = document.getElementById("quick-list-switcher");
+  if (!bar) return;
+
+  bar.innerHTML = lists.map(list => {
+    const isActive = list.id === activeListId;
+    const baseClass = isActive
+      ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+      : "bg-white text-slate-600 border-slate-200 hover:border-slate-300";
+
+    return `
+      <button type="button" data-switch-list="${list.id}" class="px-3 py-1.5 rounded-full border text-xs font-semibold transition shrink-0 flex items-center gap-1.5 ${baseClass}">
+        <span>${escapeHtml(list.name)}</span>
+        ${list.pendingCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700'}">${list.pendingCount}</span>` : ''}
+      </button>
+    `;
+  }).join("");
+}

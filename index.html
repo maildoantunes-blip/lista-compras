@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ListaPartilhada — Lista de Compras em Tempo Real</title>
+  <title>ListaPartilhada — As Nossas Compras</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900 min-h-screen flex flex-col">
@@ -24,7 +23,7 @@
         </svg>
       </div>
       <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">ListaPartilhada</h1>
-      <p class="text-sm text-slate-500 mb-6">Acesso privado em tempo real entre telemóveis.</p>
+      <p class="text-sm text-slate-500 mb-6">As nossas listas de compras sincronizadas em tempo real.</p>
 
       <div id="auth-loading" class="py-4 text-sm text-slate-500 flex items-center justify-center gap-2">
         <svg class="animate-spin h-5 w-5 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -44,14 +43,11 @@
           </svg>
           <span>Entrar com Conta Google</span>
         </button>
-        <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
-          Apenas utilizadores previamente autorizados podem ver ou editar as listas.
-        </p>
       </div>
 
       <div id="auth-denied-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-left">
         <p class="text-sm font-bold text-rose-800 mb-1">Acesso não autorizado</p>
-        <p class="text-xs text-rose-700 mb-3">A conta <span id="denied-email" class="font-semibold underline"></span> não tem permissão para aceder a esta lista.</p>
+        <p class="text-xs text-rose-700 mb-3">A conta <span id="denied-email" class="font-semibold underline"></span> não tem permissão para aceder.</p>
         <button type="button" id="btn-denied-logout" class="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition">
           Terminar sessão e tentar outra conta
         </button>
@@ -60,114 +56,141 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ECRÃ 2: LISTA DE COMPRAS PRINCIPAL                                    -->
+  <!-- ECRÃ 2: PÁGINA INICIAL (AS NOSSAS LISTAS / LOJAS)                     -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" id="btn-open-room" class="flex items-center gap-2 text-left min-w-0 group">
-          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 id="list-title" class="font-bold text-slate-900 text-base truncate group-hover:text-emerald-700 transition">Lista de Compras</h1>
-              <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </div>
-            <div class="flex items-center gap-2 text-xs text-slate-500">
-              <span class="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded" id="header-room-code">------</span>
-              <span id="sync-badge" class="inline-flex items-center gap-1 text-emerald-600 font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Em direto</span>
-              </span>
-            </div>
-          </div>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" id="btn-open-share" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs flex items-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span>Partilhar</span>
-        </button>
-        <button type="button" id="btn-logout" title="Terminar sessão" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+  <div id="view-dashboard" class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-extrabold text-slate-900 tracking-tight">As Nossas Listas</h1>
+          <p id="dashboard-total-pending" class="text-xs text-slate-500">A carregar listas...</p>
+        </div>
+        <button type="button" id="btn-logout-dashboard" title="Terminar sessão" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-32">
-    <form id="add-item-form" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 mb-4">
-      <div class="flex gap-2 mb-2.5">
-        <input type="text" id="item-name" placeholder="Adicionar artigo (ex: Leite, Maçãs, Pão...)" autocomplete="off" required class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium placeholder:text-slate-400" />
-        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-sm shadow-sm transition shrink-0 flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>Adicionar</span>
-        </button>
-      </div>
+    <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-5 pb-12">
+      <div id="dashboard-lists-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5"></div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <input type="number" id="item-qty" value="1" step="any" min="0.1" aria-label="Quantidade" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700" />
-        <select id="item-unit" aria-label="Unidade" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
-          <option value="un">un</option>
-          <option value="kg">kg</option>
-          <option value="g">g</option>
-          <option value="L">L</option>
-          <option value="ml">ml</option>
-          <option value="emb.">emb.</option>
-          <option value="dúzia">dúzia</option>
-        </select>
-        <select id="item-category" aria-label="Secção" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
-          <option value="Auto">Secção: Auto</option>
-          <option value="Frutas & Legumes">Frutas & Legumes</option>
-          <option value="Laticínios & Frios">Laticínios & Frios</option>
-          <option value="Padaria">Padaria</option>
-          <option value="Carne & Peixe">Carne & Peixe</option>
-          <option value="Mercearia">Mercearia</option>
-          <option value="Higiene & Limpeza">Higiene & Limpeza</option>
-          <option value="Outros">Outros</option>
-        </select>
-      </div>
-    </form>
-
-    <div id="quick-suggestions" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-2"></div>
-    <div id="active-items-container" class="space-y-4"></div>
-
-    <div id="empty-state" class="hidden text-center py-12 px-4">
-      <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto mb-3 flex items-center justify-center">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+      <button type="button" id="btn-open-new-list" class="w-full py-3.5 px-4 rounded-2xl border-2 border-dashed border-slate-300 hover:border-emerald-500 hover:bg-emerald-50/50 text-slate-600 hover:text-emerald-700 font-semibold text-sm transition flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
         </svg>
-      </div>
-      <h3 class="text-sm font-bold text-slate-800 mb-1">A lista está vazia</h3>
-      <p class="text-xs text-slate-500 max-w-xs mx-auto">Adiciona artigos acima ou partilha o código desta lista com outro telemóvel para começarem em conjunto.</p>
-    </div>
+        <span>Criar Nova Lista</span>
+      </button>
+    </main>
+  </div>
 
-    <div id="completed-section" class="hidden mt-6 pt-4 border-t border-slate-200">
-      <div class="flex items-center justify-between mb-3">
-        <button type="button" id="btn-toggle-completed" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-700">
-          <span id="completed-chevron">▼</span>
-          <span>No Carrinho (<span id="completed-count">0</span>)</span>
-        </button>
-        <button type="button" id="btn-open-clear" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
-          Limpar comprados
+  <!-- ===================================================================== -->
+  <!-- ECRÃ 3: DETALHE DA LISTA SELECIONADA                                  -->
+  <!-- ===================================================================== -->
+  <div id="view-list-detail" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+      <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="btn-back-dashboard" title="Voltar às listas" class="p-2 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" id="btn-open-room" class="text-left min-w-0 group">
+            <div class="flex items-center gap-1.5">
+              <h2 id="list-title" class="font-extrabold text-slate-900 text-base truncate group-hover:text-emerald-700 transition">LIDL</h2>
+              <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <span id="sync-badge" class="inline-flex items-center gap-1 text-emerald-600 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Em direto</span>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <button type="button" id="btn-logout-detail" title="Terminar sessão" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
         </button>
       </div>
-      <div id="completed-items-list" class="space-y-2"></div>
-    </div>
-  </main>
 
+      <!-- Barra de troca rápida entre lojas -->
+      <div class="max-w-2xl mx-auto px-4 pb-2.5">
+        <div id="quick-list-switcher" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-32">
+      <form id="add-item-form" class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-200/80 mb-4">
+        <div class="flex gap-2 mb-2.5">
+          <input type="text" id="item-name" placeholder="Adicionar artigo (ex: Leite, Maçãs, Pão...)" autocomplete="off" required class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-sm font-medium placeholder:text-slate-400" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-sm shadow-xs transition shrink-0 flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Adicionar</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <input type="number" id="item-qty" value="1" step="any" min="0.1" aria-label="Quantidade" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700" />
+          <select id="item-unit" aria-label="Unidade" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
+            <option value="un">un</option>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+            <option value="L">L</option>
+            <option value="ml">ml</option>
+            <option value="emb.">emb.</option>
+            <option value="dúzia">dúzia</option>
+          </select>
+          <select id="item-category" aria-label="Secção" class="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-emerald-500 text-xs font-medium text-slate-700">
+            <option value="Auto">Secção: Auto</option>
+            <option value="Frutas & Legumes">Frutas & Legumes</option>
+            <option value="Laticínios & Frios">Laticínios & Frios</option>
+            <option value="Padaria">Padaria</option>
+            <option value="Carne & Peixe">Carne & Peixe</option>
+            <option value="Mercearia">Mercearia</option>
+            <option value="Higiene & Limpeza">Higiene & Limpeza</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+      </form>
+
+      <div id="quick-suggestions" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-2"></div>
+      <div id="active-items-container" class="space-y-4"></div>
+
+      <div id="empty-state" class="hidden text-center py-12 px-4">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 mx-auto mb-3 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-slate-800 mb-1">Sem artigos nesta lista</h3>
+        <p class="text-xs text-slate-500 max-w-xs mx-auto">Adiciona acima o que precisas de comprar nesta loja.</p>
+      </div>
+
+      <div id="completed-section" class="hidden mt-6 pt-4 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <button type="button" id="btn-toggle-completed" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-700">
+            <span id="completed-chevron">▼</span>
+            <span>No Carrinho (<span id="completed-count">0</span>)</span>
+          </button>
+          <button type="button" id="btn-open-clear" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
+            Limpar comprados
+          </button>
+        </div>
+        <div id="completed-items-list" class="space-y-2"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BARRA FLUTUANTE DE PROGRESSO -->
   <div id="bottom-summary-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-11/12 max-w-md bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-lg border border-slate-800 flex items-center justify-between">
     <div class="text-xs">
       <span class="text-slate-400">Progresso:</span>
@@ -179,54 +202,58 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: PARTILHAR LISTA & CÓDIGO QR                                  -->
+  <!-- MODAL 1: CRIAR NOVA LISTA                                             -->
   <!-- ===================================================================== -->
-  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="new-list-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900">Partilhar Lista</h3>
-        <button type="button" data-close-modal="share-modal" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
+        <h3 class="text-lg font-bold text-slate-900">Nova Lista</h3>
+        <button type="button" data-close-modal="new-list-modal" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
       </div>
-      <p class="text-xs text-slate-500 mb-4">Lê o Código QR com a câmara do outro telemóvel ou envia o link direto.</p>
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center mb-4">
-        <div id="qrcode-container" class="bg-white p-3 rounded-xl shadow-sm mb-3"></div>
-        <div class="text-xs text-slate-500">Código da Sala</div>
-        <div id="share-room-code" class="text-2xl font-mono font-extrabold tracking-widest text-slate-900 mt-0.5">------</div>
-      </div>
-      <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" id="btn-copy-link" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">Copiar Link</button>
-        <button type="button" id="btn-native-share" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition">Enviar Convite</button>
-      </div>
+      <form id="new-list-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nome da Loja ou Lista</label>
+          <input type="text" id="new-list-name" required placeholder="Ex: IKEA, Farmácia, Talho..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Cor do Cartão</label>
+          <select id="new-list-color" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-emerald-500">
+            <option value="emerald">Verde Esmeralda</option>
+            <option value="blue">Azul</option>
+            <option value="rose">Vermelho / Rosa</option>
+            <option value="amber">Amarelo / Laranja</option>
+            <option value="indigo">Roxo / Índigo</option>
+            <option value="slate">Cinzento Escuro</option>
+          </select>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" data-close-modal="new-list-modal" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700">Criar Lista</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: GERIR SALAS (RENOMEAR, ENTRAR OU CRIAR NOVA)                 -->
+  <!-- MODAL 2: DEFINIÇÕES DA LISTA (RENOMEAR OU APAGAR)                     -->
   <!-- ===================================================================== -->
   <div id="room-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl space-y-5">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-slate-900">Gerir Lista</h3>
+        <h3 class="text-lg font-bold text-slate-900">Opções da Lista</h3>
         <button type="button" data-close-modal="room-modal" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl">✕</button>
       </div>
       <form id="rename-list-form" class="space-y-2">
         <label class="block text-xs font-semibold text-slate-500 uppercase">Nome desta lista</label>
         <div class="flex gap-2">
-          <input type="text" id="rename-list-input" placeholder="Ex: Compras da Semana" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
+          <input type="text" id="rename-list-input" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500">
           <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Guardar</button>
         </div>
       </form>
       <div class="border-t border-slate-100 pt-4">
-        <form id="join-room-form" class="space-y-2">
-          <label class="block text-xs font-semibold text-slate-500 uppercase">Entrar noutra lista (código)</label>
-          <div class="flex gap-2">
-            <input type="text" id="join-code-input" maxlength="8" placeholder="Ex: A7K9P2" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-emerald-500">
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Entrar</button>
-          </div>
-        </form>
-      </div>
-      <div class="border-t border-slate-100 pt-4">
-        <button type="button" id="btn-create-room" class="w-full py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">+ Criar uma nova lista em branco</button>
+        <button type="button" id="btn-delete-custom-list" class="hidden w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition">
+          Eliminar esta lista personalizada
+        </button>
       </div>
     </div>
   </div>
