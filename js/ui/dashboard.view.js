@@ -11,6 +11,40 @@ const COLOR_STYLES = {
   slate: { badge: "bg-slate-700 text-white", border: "border-slate-200 hover:border-slate-400", pill: "bg-slate-100 text-slate-700" }
 };
 
+// Mapeamento dos logótipos locais (ajusta a extensão para .svg se usares ficheiros SVG)
+const STORE_LOGOS = {
+  "lidl": "./assets/logos/lidl.svg",
+  "aldi": "./assets/logos/aldi.svg",
+  "continente": "./assets/logos/continente.png",
+  "pingo-doce": "./assets/logos/pingo_doce.svg",
+  "mercadona": "./assets/logos/mercadona.png",
+  "action": "./assets/logos/action.png"
+};
+
+function renderStoreIcon(list, style) {
+  const logoSrc = STORE_LOGOS[list.id];
+  const initial = escapeHtml(list.name.charAt(0).toUpperCase());
+
+  if (logoSrc) {
+    return `
+      <div class="w-11 h-11 rounded-xl bg-white border border-slate-100 flex items-center justify-center overflow-hidden shadow-xs shrink-0 p-1">
+        <img 
+          src="${logoSrc}" 
+          alt="${escapeHtml(list.name)}" 
+          class="w-full h-full object-contain"
+          onerror="this.parentElement.outerHTML='<div class=\\'w-11 h-11 rounded-xl ${style.badge} font-extrabold text-base flex items-center justify-center shadow-xs shrink-0\\'>${initial}</div>'"
+        />
+      </div>
+    `;
+  }
+
+  return `
+    <div class="w-11 h-11 rounded-xl ${style.badge} font-extrabold text-base flex items-center justify-center shadow-xs shrink-0">
+      ${initial}
+    </div>
+  `;
+}
+
 export function renderDashboard(lists) {
   const grid = document.getElementById("dashboard-lists-grid");
   const totalSummary = document.getElementById("dashboard-total-pending");
@@ -25,7 +59,6 @@ export function renderDashboard(lists) {
 
   grid.innerHTML = lists.map(list => {
     const style = COLOR_STYLES[list.color] || COLOR_STYLES.slate;
-    const initial = list.name.charAt(0).toUpperCase();
     const statusText = list.pendingCount > 0
       ? `${list.pendingCount} por comprar`
       : (list.totalCount > 0 ? "Tudo no carrinho ✓" : "Lista vazia");
@@ -33,9 +66,7 @@ export function renderDashboard(lists) {
     return `
       <div data-open-list="${list.id}" role="button" tabindex="0" class="cursor-pointer text-left bg-white p-4 rounded-2xl border ${style.border} shadow-xs hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between min-h-[116px] relative group">
         <div class="flex items-start justify-between gap-2 w-full">
-          <div class="w-10 h-10 rounded-xl ${style.badge} font-extrabold text-base flex items-center justify-center shadow-xs shrink-0">
-            ${escapeHtml(initial)}
-          </div>
+          ${renderStoreIcon(list, style)}
           <div class="flex items-center gap-1.5">
             ${list.pendingCount > 0
               ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${style.pill}">${list.pendingCount}</span>`
