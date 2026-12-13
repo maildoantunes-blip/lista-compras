@@ -19,7 +19,7 @@ export function openEditModal(item) {
 }
 
 export function bindModalBackdropClose() {
-  ["new-list-modal", "room-modal", "edit-modal", "clear-confirm-modal"].forEach(modalId => {
+  ["new-list-modal", "room-modal", "edit-modal", "clear-confirm-modal", "delete-list-modal"].forEach(modalId => {
     const el = document.getElementById(modalId);
     if (el) {
       el.addEventListener("click", (e) => {

@@ -29,6 +29,7 @@ import { detectCategory, showToast } from "./utils/helpers.js";
 let currentUser = null;
 let allLists = [];
 let activeListId = null;
+let listIdToDelete = null;
 
 function showDashboardView() {
   activeListId = null;
@@ -54,7 +55,7 @@ function showListDetailView(listId) {
 
   const deleteBtn = document.getElementById("btn-delete-custom-list");
   if (deleteBtn) {
-    deleteBtn.classList.toggle("hidden", list.isDefault);
+    deleteBtn.classList.remove("hidden");
   }
 
   renderQuickSwitcherBar(allLists, activeListId);
@@ -82,12 +83,34 @@ function bindEvents() {
   document.getElementById("btn-logout-dashboard").addEventListener("click", logoutUser);
   document.getElementById("btn-logout-detail").addEventListener("click", logoutUser);
 
-  // Navegação Dashboard <-> Lista
+  // Navegação Dashboard <-> Lista e Eliminar no Dashboard
   document.getElementById("btn-back-dashboard").addEventListener("click", showDashboardView);
 
   document.getElementById("dashboard-lists-grid").addEventListener("click", (e) => {
+    const deleteBtn = e.target.closest("[data-delete-list]");
+    if (deleteBtn) {
+      e.stopPropagation();
+      listIdToDelete = deleteBtn.dataset.deleteList;
+      document.getElementById("delete-list-target-name").textContent = deleteBtn.dataset.listName || "esta lista";
+      openModal("delete-list-modal");
+      return;
+    }
+
     const card = e.target.closest("[data-open-list]");
     if (card) showListDetailView(card.dataset.openList);
+  });
+
+  document.getElementById("btn-confirm-delete-list").addEventListener("click", async () => {
+    if (!listIdToDelete) return;
+    try {
+      await deleteCustomList(listIdToDelete);
+      listIdToDelete = null;
+      closeModal("delete-list-modal");
+      showToast("Lista eliminada.");
+    } catch (error) {
+      console.error("Erro ao eliminar lista:", error);
+      showToast("Não foi possível eliminar a lista.", "error");
+    }
   });
 
   document.getElementById("quick-list-switcher").addEventListener("click", (e) => {
@@ -142,7 +165,7 @@ function bindEvents() {
     }
   });
 
-  // Apagar lista personalizada
+  // Apagar lista dentro das opções da lista
   document.getElementById("btn-delete-custom-list").addEventListener("click", async () => {
     if (!activeListId) return;
     try {

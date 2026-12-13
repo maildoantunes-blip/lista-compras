@@ -31,21 +31,28 @@ export function renderDashboard(lists) {
       : (list.totalCount > 0 ? "Tudo no carrinho ✓" : "Lista vazia");
 
     return `
-      <button type="button" data-open-list="${list.id}" class="text-left bg-white p-4 rounded-2xl border ${style.border} shadow-xs hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between min-h-[116px]">
+      <div data-open-list="${list.id}" role="button" tabindex="0" class="cursor-pointer text-left bg-white p-4 rounded-2xl border ${style.border} shadow-xs hover:shadow-md active:scale-[0.98] transition flex flex-col justify-between min-h-[116px] relative group">
         <div class="flex items-start justify-between gap-2 w-full">
           <div class="w-10 h-10 rounded-xl ${style.badge} font-extrabold text-base flex items-center justify-center shadow-xs shrink-0">
             ${escapeHtml(initial)}
           </div>
-          ${list.pendingCount > 0
-            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${style.pill}">${list.pendingCount}</span>`
-            : `<span class="px-2 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-400">0</span>`
-          }
+          <div class="flex items-center gap-1.5">
+            ${list.pendingCount > 0
+              ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${style.pill}">${list.pendingCount}</span>`
+              : `<span class="px-2 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-400">0</span>`
+            }
+            <button type="button" data-delete-list="${list.id}" data-list-name="${escapeHtml(list.name)}" title="Eliminar lista" class="p-1.5 rounded-lg text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition">
+              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="mt-3">
           <div class="font-bold text-slate-900 text-base truncate">${escapeHtml(list.name)}</div>
           <div class="text-xs text-slate-500 mt-0.5">${statusText}</div>
         </div>
-      </button>
+      </div>
     `;
   }).join("");
 }

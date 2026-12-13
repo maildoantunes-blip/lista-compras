@@ -325,6 +325,20 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CONFIRMAR ELIMINAR LISTA                                     -->
+  <!-- ===================================================================== -->
+  <div id="delete-list-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Eliminar lista?</h3>
+      <p class="text-sm text-slate-500 mb-5">Tens a certeza que queres eliminar <span id="delete-list-target-name" class="font-bold text-slate-800"></span> e todos os seus artigos?</p>
+      <div class="flex gap-2">
+        <button type="button" data-close-modal="delete-list-modal" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50">Cancelar</button>
+        <button type="button" id="btn-confirm-delete-list" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PONTO DE ENTRADA DA APLICAÇÃO -->
   <script type="module" src="./js/main.js"></script>
 </body>
